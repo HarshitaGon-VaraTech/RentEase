@@ -1,0 +1,32 @@
+services: 
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres
+    ports:
+      - 5432:5432
+    env_file:
+      - ../env_file/infra.env
+    volumes:
+      - ../.data/postgres:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    environment:
+      - RABBITMQ_DEFAULT_USER=${RABBITMQ_DEFAULT_USER:-guest}
+      - RABBITMQ_DEFAULT_PASS=${RABBITMQ_DEFAULT_PASSWORD:-guest}
+    ports:
+      - 5672:5672
+    volumes:
+      - ../.data/rabbitmq:/var/lib/rabbitmq
+
+  redis:
+    image: redis:alpine
+    container_name: redis
+    env_file:
+      - ../env_file/infra.env
+    ports:
+      - "6379:6379"
+    volumes:
+      - ../.data/redis:/data

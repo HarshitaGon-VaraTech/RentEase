@@ -1,0 +1,11 @@
+{
+  "name": "ms",
+  "version": "1.0.0",
+  "license": "ISC",
+  "author": "Harshita Gon",
+  "type": "commonjs",
+  "dependencies": {
+    "@nestjs/common": "^11.1.28",
+    "@nestjs/microservices": "^11.1.28"
+  }
+}

@@ -1,0 +1,19 @@
+services:
+
+  rabbitmq:
+    extends:
+      file: ./docker/docker-compose.infra.yaml
+      service: rabbitmq
+    ports:
+      - 5672:5672
+      - 15672:15672
+
+  postgres:
+    extends:
+      file: ./docker/docker-compose.infra.yaml
+      service: postgres
+
+  redis:
+    extends:
+      file: ./docker/docker-compose.infra.yaml
+      service: redis
